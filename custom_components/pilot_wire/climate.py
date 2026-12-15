@@ -236,14 +236,18 @@ class PilotWireClimate(ClimateEntity):
 
     # Temperature
     @property
-    def temperature_unit(self) -> str:
+    def native_temperature_unit(self) -> str:
         """Return the unit of measurement."""
         return UnitOfTemperature.CELSIUS
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         """Return the sensor temperature."""
         return self._cur_temperature
+
+    # Home Assistant before 2026.11 reads these names
+    temperature_unit = native_temperature_unit
+    current_temperature = native_current_temperature
 
     @property
     def available(self) -> bool:
