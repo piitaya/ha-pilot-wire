@@ -59,6 +59,10 @@ Copy the `custom_components/pilot_wire` folder into the `custom_components` fold
 
 Or search "Pilot wire thermostat" in the integration page or helper page, then pick the `select` or `light` entity of your heater.
 
+## Temperature sensor
+
+You can optionally pick a temperature sensor of the room. The thermostat then shows the current temperature. It is only displayed: the heater keeps regulating by itself, from the mode sent on the pilot wire.
+
 ## Power Sensor & HVAC Action
 
 You can optionally configure a power sensor to monitor the actual heating activity of your pilot wire heater. This feature allows the climate entity to display the real-time heating status (`hvac_action`):

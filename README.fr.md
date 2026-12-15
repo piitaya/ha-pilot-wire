@@ -59,6 +59,10 @@ Copiez le dossier `custom_components/pilot_wire` dans le dossier `custom_compone
 
 Ou cherchez « Thermostat fil pilote » dans la page des intégrations ou des entrées, puis choisissez l'entité `select` ou `light` de votre radiateur.
 
+## Capteur de température
+
+Vous pouvez choisir un capteur de température de la pièce. Le thermostat affiche alors la température actuelle. Elle est seulement affichée : le radiateur continue de se réguler seul, selon le mode envoyé sur le fil pilote.
+
 ## Capteur de puissance et action HVAC
 
 Vous pouvez ajouter un capteur de puissance pour savoir si le radiateur chauffe vraiment. Le thermostat affiche alors son état en temps réel (`hvac_action`) :
