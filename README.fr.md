@@ -41,6 +41,8 @@ Le thermostat a 2 modes :
 
 La sortie de câble Legrand doit d'abord être passée en mode fil pilote : réglez son « Device mode » sur fil pilote dans ZHA, ou `device_mode` sur `pilot_on` dans Zigbee2MQTT.
 
+Les modules fil pilote EnOcean (EEP D2-01-0C) fonctionnent via [HA_enoceanmqtt](https://github.com/mak-gitdev/HA_enoceanmqtt), qui expose leur mode comme une entité `select`.
+
 Si votre module n'apparaît pas quand vous ajoutez un thermostat, ouvrez une issue avec les options de son entité `select`.
 
 ## Installation
