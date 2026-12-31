@@ -8,7 +8,7 @@ from typing import Any
 import voluptuous as vol
 
 from homeassistant.components.light import DOMAIN as LIGHT_DOMAIN
-from homeassistant.components.select import ATTR_OPTIONS, DOMAIN as SELECT_DOMAIN
+from homeassistant.components.select import DOMAIN as SELECT_DOMAIN
 from homeassistant.components.sensor import DOMAIN as SENSOR_DOMAIN, SensorDeviceClass
 from homeassistant.config_entries import ConfigFlowResult
 from homeassistant.core import HomeAssistant, State, split_entity_id
@@ -24,6 +24,7 @@ from homeassistant.helpers.schema_config_entry_flow import (
 
 from . import CONF_HEATER, DOMAIN
 from .climate import (
+    ATTR_OPTIONS,
     CONF_POWER_SENSOR,
     CONF_POWER_THRESHOLD,
     CONF_TEMPERATURE_SENSOR,

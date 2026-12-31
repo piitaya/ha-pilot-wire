@@ -15,21 +15,13 @@ from homeassistant.components.climate import (
     HVACAction,
     HVACMode,
 )
-from homeassistant.components.light import (
-    ATTR_BRIGHTNESS,
-    DOMAIN as LIGHT_DOMAIN,
-    SERVICE_TURN_ON as LIGHT_SERVICE_TURN_ON,
-)
-from homeassistant.components.select import (
-    ATTR_OPTION,
-    ATTR_OPTIONS,
-    DOMAIN as SELECT_DOMAIN,
-    SERVICE_SELECT_OPTION,
-)
+from homeassistant.components.light import DOMAIN as LIGHT_DOMAIN
+from homeassistant.components.select import DOMAIN as SELECT_DOMAIN
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
     ATTR_ENTITY_ID,
     EVENT_HOMEASSISTANT_START,
+    SERVICE_TURN_ON,
     STATE_UNAVAILABLE,
     STATE_UNKNOWN,
     UnitOfTemperature,
@@ -56,6 +48,13 @@ _LOGGER = logging.getLogger(__name__)
 CONF_TEMPERATURE_SENSOR = "temperature_sensor"
 CONF_POWER_SENSOR = "power_sensor"
 CONF_POWER_THRESHOLD = "power_threshold"
+
+# Not imported from the light and select integrations: the constants are
+# deprecated there, and the enums that replace them need Home Assistant 2026.11
+ATTR_BRIGHTNESS = "brightness"
+ATTR_OPTION = "option"
+ATTR_OPTIONS = "options"
+SERVICE_SELECT_OPTION = "select_option"
 
 HEATER_DOMAINS = [LIGHT_DOMAIN, SELECT_DOMAIN]
 
@@ -383,7 +382,7 @@ class LightPilotWireClimate(PilotWireClimate):
     async def _async_set_heater_preset(self, preset: str) -> None:
         await self.hass.services.async_call(
             LIGHT_DOMAIN,
-            LIGHT_SERVICE_TURN_ON,
+            SERVICE_TURN_ON,
             {
                 ATTR_ENTITY_ID: self.heater_entity_id,
                 ATTR_BRIGHTNESS: PRESET_TO_LIGHT_VALUE[preset] * 255 / 99,
