@@ -246,10 +246,6 @@ class PilotWireClimate(ClimateEntity):
         """Return the sensor temperature."""
         return self._cur_temperature
 
-    # Home Assistant before 2026.11 reads these names
-    temperature_unit = native_temperature_unit
-    current_temperature = native_current_temperature
-
     @property
     def available(self) -> bool:
         """Return if the heater is available."""
