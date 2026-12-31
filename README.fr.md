@@ -47,7 +47,7 @@ Si votre module n'apparaît pas quand vous ajoutez un thermostat, ouvrez une iss
 
 [![Ouvrir votre instance Home Assistant et afficher ce dépôt dans le Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=piitaya&repository=ha-pilot-wire&category=integration)
 
-Ou cherchez « Pilot Wire » dans le Marketplace. Téléchargez-la ensuite et redémarrez Home Assistant.
+Ou cherchez « Pilot Wire » dans le Marketplace (HACS avant Home Assistant 2026.11). Téléchargez-la ensuite et redémarrez Home Assistant.
 
 ### Manuelle
 

@@ -8,10 +8,7 @@ from typing import Any
 import voluptuous as vol
 
 from homeassistant.components.light import DOMAIN as LIGHT_DOMAIN
-from homeassistant.components.select import (
-    DOMAIN as SELECT_DOMAIN,
-    SelectEntityCapabilityAttribute,
-)
+from homeassistant.components.select import DOMAIN as SELECT_DOMAIN
 from homeassistant.components.sensor import DOMAIN as SENSOR_DOMAIN, SensorDeviceClass
 from homeassistant.config_entries import ConfigFlowResult
 from homeassistant.core import HomeAssistant, State, split_entity_id
@@ -34,6 +31,7 @@ from .climate import (
     PRESET_SELECT_OPTIONS,
     select_preset_options,
 )
+from .compat import SelectEntityCapabilityAttribute
 
 QUBINO_MANUFACTURER = "Qubino"
 QUBINO_PILOT_WIRE_MODEL = "ZMNHJD"

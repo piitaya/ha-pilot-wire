@@ -15,18 +15,8 @@ from homeassistant.components.climate import (
     HVACAction,
     HVACMode,
 )
-from homeassistant.components.light import (
-    DOMAIN as LIGHT_DOMAIN,
-    LightEntityStateAttribute,
-    LightService,
-    LightServiceArgument,
-)
-from homeassistant.components.select import (
-    DOMAIN as SELECT_DOMAIN,
-    SelectEntityCapabilityAttribute,
-    SelectService,
-    SelectServiceArgument,
-)
+from homeassistant.components.light import DOMAIN as LIGHT_DOMAIN
+from homeassistant.components.select import DOMAIN as SELECT_DOMAIN
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
     ATTR_ENTITY_ID,
@@ -51,6 +41,14 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.event import async_track_state_change_event
 
 from . import CONF_HEATER
+from .compat import (
+    LightEntityStateAttribute,
+    LightService,
+    LightServiceArgument,
+    SelectEntityCapabilityAttribute,
+    SelectService,
+    SelectServiceArgument,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -245,6 +243,10 @@ class PilotWireClimate(ClimateEntity):
     def native_current_temperature(self) -> float | None:
         """Return the sensor temperature."""
         return self._cur_temperature
+
+    # Home Assistant before 2026.11 reads these names
+    temperature_unit = native_temperature_unit
+    current_temperature = native_current_temperature
 
     @property
     def available(self) -> bool:

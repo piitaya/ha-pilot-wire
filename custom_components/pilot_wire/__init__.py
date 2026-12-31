@@ -1,11 +1,14 @@
 """Pilot Wire integration."""
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import CONF_ENTITY_ID, Platform
+from homeassistant.const import CONF_ENTITY_ID, MAJOR_VERSION, MINOR_VERSION, Platform
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device import async_entity_id_to_device_id
 from homeassistant.helpers.helper_integration import async_handle_source_entity_changes
+
+# Before 2026.8, a device can be shared by several config entries
+HAS_SINGLE_CONFIG_ENTRY_DEVICE = (MAJOR_VERSION, MINOR_VERSION) >= (2026, 8)
 
 CONF_HEATER = "heater"
 DOMAIN = "pilot_wire"
@@ -23,6 +26,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             options={**entry.options, CONF_HEATER: source_entity_id},
         )
 
+    source_entity_changes_kwargs = (
+        {}
+        if HAS_SINGLE_CONFIG_ENTRY_DEVICE
+        else {"add_helper_config_entry_to_device": False}
+    )
     entry.async_on_unload(
         async_handle_source_entity_changes(
             hass,
@@ -32,6 +40,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 hass, entry.options[CONF_HEATER]
             ),
             source_entity_id_or_uuid=entry.options[CONF_HEATER],
+            **source_entity_changes_kwargs,
         )
     )
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
