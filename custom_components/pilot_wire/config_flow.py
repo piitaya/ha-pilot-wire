@@ -8,7 +8,10 @@ from typing import Any
 import voluptuous as vol
 
 from homeassistant.components.light import DOMAIN as LIGHT_DOMAIN
-from homeassistant.components.select import DOMAIN as SELECT_DOMAIN
+from homeassistant.components.select import (
+    DOMAIN as SELECT_DOMAIN,
+    SelectEntityCapabilityAttribute,
+)
 from homeassistant.components.sensor import DOMAIN as SENSOR_DOMAIN, SensorDeviceClass
 from homeassistant.config_entries import ConfigFlowResult
 from homeassistant.core import HomeAssistant, State, split_entity_id
@@ -24,7 +27,6 @@ from homeassistant.helpers.schema_config_entry_flow import (
 
 from . import CONF_HEATER, DOMAIN
 from .climate import (
-    ATTR_OPTIONS,
     CONF_POWER_SENSOR,
     CONF_POWER_THRESHOLD,
     CONF_TEMPERATURE_SENSOR,
@@ -59,7 +61,11 @@ OPTIONS_SCHEMA = {
 
 
 def _is_supported_select(state: State | None) -> bool:
-    options = state.attributes.get(ATTR_OPTIONS, []) if state else []
+    options = (
+        state.attributes.get(SelectEntityCapabilityAttribute.OPTIONS, [])
+        if state
+        else []
+    )
     return len(select_preset_options(options)) == len(PRESET_SELECT_OPTIONS)
 
 

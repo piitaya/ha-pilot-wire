@@ -15,13 +15,22 @@ from homeassistant.components.climate import (
     HVACAction,
     HVACMode,
 )
-from homeassistant.components.light import DOMAIN as LIGHT_DOMAIN
-from homeassistant.components.select import DOMAIN as SELECT_DOMAIN
+from homeassistant.components.light import (
+    DOMAIN as LIGHT_DOMAIN,
+    LightEntityStateAttribute,
+    LightService,
+    LightServiceArgument,
+)
+from homeassistant.components.select import (
+    DOMAIN as SELECT_DOMAIN,
+    SelectEntityCapabilityAttribute,
+    SelectService,
+    SelectServiceArgument,
+)
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
     ATTR_ENTITY_ID,
     EVENT_HOMEASSISTANT_START,
-    SERVICE_TURN_ON,
     STATE_UNAVAILABLE,
     STATE_UNKNOWN,
     UnitOfTemperature,
@@ -48,13 +57,6 @@ _LOGGER = logging.getLogger(__name__)
 CONF_TEMPERATURE_SENSOR = "temperature_sensor"
 CONF_POWER_SENSOR = "power_sensor"
 CONF_POWER_THRESHOLD = "power_threshold"
-
-# Not imported from the light and select integrations: the constants are
-# deprecated there, and the enums that replace them need Home Assistant 2026.11
-ATTR_BRIGHTNESS = "brightness"
-ATTR_OPTION = "option"
-ATTR_OPTIONS = "options"
-SERVICE_SELECT_OPTION = "select_option"
 
 HEATER_DOMAINS = [LIGHT_DOMAIN, SELECT_DOMAIN]
 
@@ -371,7 +373,7 @@ class LightPilotWireClimate(PilotWireClimate):
     """Pilot wire thermostat controlled by the brightness of a light."""
 
     def _heater_state_to_preset(self, state: State) -> str:
-        brightness = state.attributes.get(ATTR_BRIGHTNESS)
+        brightness = state.attributes.get(LightEntityStateAttribute.BRIGHTNESS)
         value = 0 if brightness is None else round(brightness / 255 * 99)
 
         for max_value, preset in LIGHT_VALUE_TO_PRESET:
@@ -382,10 +384,12 @@ class LightPilotWireClimate(PilotWireClimate):
     async def _async_set_heater_preset(self, preset: str) -> None:
         await self.hass.services.async_call(
             LIGHT_DOMAIN,
-            SERVICE_TURN_ON,
+            LightService.TURN_ON,
             {
                 ATTR_ENTITY_ID: self.heater_entity_id,
-                ATTR_BRIGHTNESS: PRESET_TO_LIGHT_VALUE[preset] * 255 / 99,
+                LightServiceArgument.BRIGHTNESS: (
+                    PRESET_TO_LIGHT_VALUE[preset] * 255 / 99
+                ),
             },
         )
 
@@ -398,7 +402,11 @@ class SelectPilotWireClimate(PilotWireClimate):
 
     async def _async_set_heater_preset(self, preset: str) -> None:
         state = self.hass.states.get(self.heater_entity_id)
-        options = state.attributes.get(ATTR_OPTIONS, []) if state else []
+        options = (
+            state.attributes.get(SelectEntityCapabilityAttribute.OPTIONS, [])
+            if state
+            else []
+        )
         option = select_preset_options(options).get(preset)
         if option is None:
             _LOGGER.error(
@@ -410,8 +418,11 @@ class SelectPilotWireClimate(PilotWireClimate):
 
         await self.hass.services.async_call(
             SELECT_DOMAIN,
-            SERVICE_SELECT_OPTION,
-            {ATTR_ENTITY_ID: self.heater_entity_id, ATTR_OPTION: option},
+            SelectService.SELECT_OPTION,
+            {
+                ATTR_ENTITY_ID: self.heater_entity_id,
+                SelectServiceArgument.OPTION: option,
+            },
         )
 
 
