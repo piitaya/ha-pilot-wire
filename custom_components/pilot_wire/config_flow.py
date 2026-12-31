@@ -33,7 +33,7 @@ from .climate import (
 )
 
 QUBINO_MANUFACTURER = "Qubino"
-QUBINO_PILOT_WIRE_MODEL = "ZMNHJD"
+QUBINO_PILOT_WIRE_MODELS = {"ZMNHJA", "ZMNHJD", "ZMNHUD"}
 
 OPTIONS_SCHEMA = {
     vol.Optional(CONF_TEMPERATURE_SENSOR): selector.EntitySelector(
@@ -73,7 +73,7 @@ def _supported_heaters(hass: HomeAssistant) -> list[str]:
         for entity_id in hass.states.async_entity_ids(LIGHT_DOMAIN)
         if (device := async_entity_id_to_device(hass, entity_id))
         and device.manufacturer == QUBINO_MANUFACTURER
-        and device.model == QUBINO_PILOT_WIRE_MODEL
+        and device.model in QUBINO_PILOT_WIRE_MODELS
     ]
     return selects + lights
 
