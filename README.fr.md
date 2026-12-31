@@ -4,14 +4,14 @@
 
 [English version](README.md)
 
-Un thermostat Home Assistant pour les radiateurs fil pilote : Qubino ZMNHJD1, Legrand et NodOn (ZHA, Zigbee2MQTT).
+Un thermostat Home Assistant pour les radiateurs fil pilote : Qubino, Legrand et NodOn (ZHA, Zigbee2MQTT).
 
 ## Introduction
 
 Certains modules fil pilote ne sont pas reconnus comme des thermostats dans Home Assistant :
 
 - Les modules Zigbee (Legrand, NodOn, Adeo, VAV) apparaissent comme une entité `select`, avec ZHA ou Zigbee2MQTT.
-- Le Qubino ZMNHJD1 apparaît comme une entité `light`, dont la luminosité choisit le mode (voir [Qubino et l'entité lumière](#qubino-et-lentité-lumière)).
+- Les modules Qubino apparaissent comme une entité `light`, dont la luminosité choisit le mode (voir [Qubino et l'entité lumière](#qubino-et-lentité-lumière)).
 
 Cette intégration crée une entité `climate` à partir de l'entité `select` ou `light`, pour piloter facilement votre radiateur.
 
@@ -35,7 +35,9 @@ Le thermostat a 2 modes :
 | NodOn actionneur chauffage électrique   | FPS-4-1-00        |     | ✅          |           |
 | Adeo Equation module fil pilote         | SIN-4-FP-21_EQU   | ✅  | ✅          |           |
 | VAV module chauffage fil pilote         | VAV-256215-MOD1   |     | ✅          |           |
+| Qubino Flush Pilot Wire                 | ZMNHJA            |     |             | ✅        |
 | Qubino Flush Pilot Wire                 | ZMNHJD1           |     |             | ✅        |
+| Qubino Flush Pilot Wire (DIN)           | ZMNHUD            |     |             | ✅        |
 
 La sortie de câble Legrand doit d'abord être passée en mode fil pilote : réglez son « Device mode » sur fil pilote dans ZHA, ou `device_mode` sur `pilot_on` dans Zigbee2MQTT.
 
@@ -81,7 +83,7 @@ Quand le radiateur est éteint, l'action est toujours « Arrêt », avec ou sans
 
 ## Qubino et l'entité lumière
 
-Le Qubino ZMNHJD1 n'utilise pas de commande Z-Wave dédiée au fil pilote. Il réutilise celle des variateurs, et chaque tranche de 10 % du niveau de variation choisit un mode. Z-Wave JS ne peut pas faire la différence, donc Home Assistant affiche le module comme une lumière à variateur. L'éteindre ou changer sa luminosité depuis une carte lumière change en réalité le mode du radiateur.
+Les modules Qubino n'utilisent pas de commande Z-Wave dédiée au fil pilote. Ils réutilisent celle des variateurs, et chaque tranche de 10 % du niveau de variation choisit un mode. Z-Wave JS ne peut pas faire la différence, donc Home Assistant affiche le module comme une lumière à variateur. L'éteindre ou changer sa luminosité depuis une carte lumière change en réalité le mode du radiateur.
 
 Cette intégration masque cette lumière et convertit la luminosité pour vous :
 

@@ -4,14 +4,14 @@
 
 [Version française](README.fr.md)
 
-Home Assistant thermostat for pilot wire (fil pilote) heaters: Qubino ZMNHJD1, Legrand and NodOn (ZHA, Zigbee2MQTT).
+Home Assistant thermostat for pilot wire (fil pilote) heaters: Qubino, Legrand and NodOn (ZHA, Zigbee2MQTT).
 
 ## Introduction
 
 Some pilot wire modules are not recognized as a thermostat in Home Assistant:
 
 - Zigbee modules (Legrand, NodOn, Adeo, VAV) are exposed as a `select` entity, by ZHA or Zigbee2MQTT.
-- The Qubino ZMNHJD1 is exposed as a `light` entity, where the brightness selects the mode (see [Qubino and the light entity](#qubino-and-the-light-entity)).
+- The Qubino modules are exposed as a `light` entity, where the brightness selects the mode (see [Qubino and the light entity](#qubino-and-the-light-entity)).
 
 This integration creates a `climate` entity from the `select` or `light` entity for easy control of your pilot wire heater.
 
@@ -35,7 +35,9 @@ The climate has 2 modes:
 | NodOn electrical heating actuator     | FPS-4-1-00        |     | ✅          |           |
 | Adeo Equation pilot wire module       | SIN-4-FP-21_EQU   | ✅  | ✅          |           |
 | VAV pilot wire heating module         | VAV-256215-MOD1   |     | ✅          |           |
+| Qubino Flush Pilot Wire               | ZMNHJA            |     |             | ✅        |
 | Qubino Flush Pilot Wire               | ZMNHJD1           |     |             | ✅        |
+| Qubino Flush Pilot Wire (DIN)         | ZMNHUD            |     |             | ✅        |
 
 The Legrand cable outlet must be switched to pilot wire mode first: set its "Device mode" to pilot wire in ZHA, or `device_mode` to `pilot_on` in Zigbee2MQTT.
 
@@ -81,7 +83,7 @@ When the heater is off, the action is always "Off", with or without a power sens
 
 ## Qubino and the light entity
 
-The Qubino ZMNHJD1 doesn't use a dedicated Z-Wave command for the pilot wire. It reuses the command meant for dimmers, and each 10% range of the dimmer level selects a mode. Z-Wave JS can't tell the difference, so Home Assistant shows the module as a dimmable light. Turning it "off" or setting its brightness from a light card actually changes the heater mode.
+The Qubino modules don't use a dedicated Z-Wave command for the pilot wire. They reuse the command meant for dimmers, and each 10% range of the dimmer level selects a mode. Z-Wave JS can't tell the difference, so Home Assistant shows the module as a dimmable light. Turning it "off" or setting its brightness from a light card actually changes the heater mode.
 
 This integration hides that light and translates the brightness for you:
 
