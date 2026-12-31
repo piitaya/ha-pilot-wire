@@ -8,7 +8,7 @@ from typing import Any
 import voluptuous as vol
 
 from homeassistant.components.light import DOMAIN as LIGHT_DOMAIN
-from homeassistant.components.select import ATTR_OPTIONS, DOMAIN as SELECT_DOMAIN
+from homeassistant.components.select import DOMAIN as SELECT_DOMAIN
 from homeassistant.components.sensor import DOMAIN as SENSOR_DOMAIN, SensorDeviceClass
 from homeassistant.config_entries import ConfigFlowResult
 from homeassistant.core import HomeAssistant, State, split_entity_id
@@ -31,6 +31,7 @@ from .climate import (
     PRESET_SELECT_OPTIONS,
     select_preset_options,
 )
+from .compat import SelectEntityCapabilityAttribute
 
 QUBINO_MANUFACTURER = "Qubino"
 QUBINO_PILOT_WIRE_MODELS = {"ZMNHJA", "ZMNHJD", "ZMNHUD"}
@@ -58,7 +59,11 @@ OPTIONS_SCHEMA = {
 
 
 def _is_supported_select(state: State | None) -> bool:
-    options = state.attributes.get(ATTR_OPTIONS, []) if state else []
+    options = (
+        state.attributes.get(SelectEntityCapabilityAttribute.OPTIONS, [])
+        if state
+        else []
+    )
     return len(select_preset_options(options)) == len(PRESET_SELECT_OPTIONS)
 
 
