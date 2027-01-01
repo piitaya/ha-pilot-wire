@@ -11,7 +11,7 @@ Un thermostat Home Assistant pour les radiateurs fil pilote : Qubino, Legrand et
 Certains modules fil pilote ne sont pas reconnus comme des thermostats dans Home Assistant :
 
 - Les modules Zigbee (Legrand, NodOn, Adeo, VAV) apparaissent comme une entité `select`, avec ZHA ou Zigbee2MQTT.
-- Les modules EnOcean (NodOn) apparaissent comme une entité `select`, avec HA_enoceanmqtt.
+- Les modules EnOcean (NodOn) apparaissent comme une entité `select`, avec [HA_enoceanmqtt](https://github.com/mak-gitdev/HA_enoceanmqtt).
 - Les modules Qubino apparaissent comme une entité `light`, dont la luminosité choisit le mode (voir [Qubino et l'entité lumière](#qubino-et-lentité-lumière)).
 
 Cette intégration crée une entité `climate` à partir de l'entité `select` ou `light`, pour piloter facilement votre radiateur.
@@ -35,6 +35,7 @@ Le thermostat a 2 modes :
 | NodOn module chauffage fil pilote     | SIN-4-FP-20     | Zigbee2MQTT      |
 | NodOn actionneur chauffage électrique | FPS-4-1-00      | Zigbee2MQTT      |
 | NodOn module chauffage fil pilote     | SIN-2-FP-01     | HA_enoceanmqtt   |
+| Autres modules fil pilote EnOcean     | EEP D2-01-0C    | HA_enoceanmqtt   |
 | Adeo Equation module fil pilote       | SIN-4-FP-21_EQU | ZHA, Zigbee2MQTT |
 | VAV module chauffage fil pilote       | VAV-256215-MOD1 | Zigbee2MQTT      |
 | Qubino Flush Pilot Wire               | ZMNHJA          | Z-Wave JS        |
@@ -42,8 +43,6 @@ Le thermostat a 2 modes :
 | Qubino Flush Pilot Wire (DIN)         | ZMNHUD          | Z-Wave JS        |
 
 La sortie de câble Legrand doit d'abord être passée en mode fil pilote : réglez son « Device mode » sur fil pilote dans ZHA, ou `device_mode` sur `pilot_on` dans Zigbee2MQTT.
-
-Les autres modules EnOcean avec l'EEP D2-01-0C devraient aussi fonctionner avec [HA_enoceanmqtt](https://github.com/mak-gitdev/HA_enoceanmqtt).
 
 Si votre module n'apparaît pas quand vous ajoutez un thermostat, ouvrez une issue avec les options de son entité `select`.
 
