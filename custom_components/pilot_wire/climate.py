@@ -61,13 +61,14 @@ HEATER_DOMAINS = [LIGHT_DOMAIN, SELECT_DOMAIN]
 PRESET_COMFORT_1 = "comfort-1"
 PRESET_COMFORT_2 = "comfort-2"
 
-# Select options of each preset, as named by ZHA and Zigbee2MQTT
+# Select options of each preset, as named by ZHA, Zigbee2MQTT and
+# HA_enoceanmqtt (EnOcean D2-01-0C)
 PRESET_SELECT_OPTIONS = {
     PRESET_NONE: ("Off", "off"),
-    PRESET_AWAY: ("FrostProtection", "frost_protection"),
+    PRESET_AWAY: ("FrostProtection", "frost_protection", "Anti-freeze"),
     PRESET_ECO: ("Eco", "eco"),
-    PRESET_COMFORT_2: ("ComfortMinus2", "comfort_-2"),
-    PRESET_COMFORT_1: ("ComfortMinus1", "comfort_-1"),
+    PRESET_COMFORT_2: ("ComfortMinus2", "comfort_-2", "Comfort-2"),
+    PRESET_COMFORT_1: ("ComfortMinus1", "comfort_-1", "Comfort-1"),
     PRESET_COMFORT: ("Comfort", "comfort"),
 }
 

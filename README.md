@@ -41,6 +41,8 @@ The climate has 2 modes:
 
 The Legrand cable outlet must be switched to pilot wire mode first: set its "Device mode" to pilot wire in ZHA, or `device_mode` to `pilot_on` in Zigbee2MQTT.
 
+EnOcean pilot wire modules (EEP D2-01-0C, e.g. NodOn SIN-2-FP-01) work through [HA_enoceanmqtt](https://github.com/mak-gitdev/HA_enoceanmqtt), which exposes their mode as a `select` entity.
+
 If your module can't be picked when adding a thermostat, open an issue with the options of its `select` entity.
 
 ## Installation
