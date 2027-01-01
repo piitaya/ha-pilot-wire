@@ -28,18 +28,18 @@ The climate has 2 modes:
 
 ## Compatible devices
 
-| Device                                | Model             | ZHA | Zigbee2MQTT | Z-Wave JS | HA_enoceanmqtt |
-| :------------------------------------ | :---------------- | :-- | :---------- | :-------- | :------------- |
-| Legrand cable outlet with pilot wire  | 064882            | ✅  | ✅          |           |                |
-| NodOn pilot wire heating module       | SIN-4-FP-21       | ✅  | ✅          |           |                |
-| NodOn pilot wire heating module       | SIN-4-FP-20       |     | ✅          |           |                |
-| NodOn electrical heating actuator     | FPS-4-1-00        |     | ✅          |           |                |
-| NodOn pilot wire heating module       | SIN-2-FP-01       |     |             |           | ✅             |
-| Adeo Equation pilot wire module       | SIN-4-FP-21_EQU   | ✅  | ✅          |           |                |
-| VAV pilot wire heating module         | VAV-256215-MOD1   |     | ✅          |           |                |
-| Qubino Flush Pilot Wire               | ZMNHJA            |     |             | ✅        |                |
-| Qubino Flush Pilot Wire               | ZMNHJD1           |     |             | ✅        |                |
-| Qubino Flush Pilot Wire (DIN)         | ZMNHUD            |     |             | ✅        |                |
+| Device                               | Model           | Integration      |
+| :----------------------------------- | :-------------- | :--------------- |
+| Legrand cable outlet with pilot wire | 064882          | ZHA, Zigbee2MQTT |
+| NodOn pilot wire heating module      | SIN-4-FP-21     | ZHA, Zigbee2MQTT |
+| NodOn pilot wire heating module      | SIN-4-FP-20     | Zigbee2MQTT      |
+| NodOn electrical heating actuator    | FPS-4-1-00      | Zigbee2MQTT      |
+| NodOn pilot wire heating module      | SIN-2-FP-01     | HA_enoceanmqtt   |
+| Adeo Equation pilot wire module      | SIN-4-FP-21_EQU | ZHA, Zigbee2MQTT |
+| VAV pilot wire heating module        | VAV-256215-MOD1 | Zigbee2MQTT      |
+| Qubino Flush Pilot Wire              | ZMNHJA          | Z-Wave JS        |
+| Qubino Flush Pilot Wire              | ZMNHJD1         | Z-Wave JS        |
+| Qubino Flush Pilot Wire (DIN)        | ZMNHUD          | Z-Wave JS        |
 
 The Legrand cable outlet must be switched to pilot wire mode first: set its "Device mode" to pilot wire in ZHA, or `device_mode` to `pilot_on` in Zigbee2MQTT.
 

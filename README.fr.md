@@ -28,18 +28,18 @@ Le thermostat a 2 modes :
 
 ## Appareils compatibles
 
-| Appareil                                | Modèle            | ZHA | Zigbee2MQTT | Z-Wave JS | HA_enoceanmqtt |
-| :-------------------------------------- | :---------------- | :-- | :---------- | :-------- | :------------- |
-| Legrand sortie de câble fil pilote      | 064882            | ✅  | ✅          |           |                |
-| NodOn module chauffage fil pilote       | SIN-4-FP-21       | ✅  | ✅          |           |                |
-| NodOn module chauffage fil pilote       | SIN-4-FP-20       |     | ✅          |           |                |
-| NodOn actionneur chauffage électrique   | FPS-4-1-00        |     | ✅          |           |                |
-| NodOn module chauffage fil pilote       | SIN-2-FP-01       |     |             |           | ✅             |
-| Adeo Equation module fil pilote         | SIN-4-FP-21_EQU   | ✅  | ✅          |           |                |
-| VAV module chauffage fil pilote         | VAV-256215-MOD1   |     | ✅          |           |                |
-| Qubino Flush Pilot Wire                 | ZMNHJA            |     |             | ✅        |                |
-| Qubino Flush Pilot Wire                 | ZMNHJD1           |     |             | ✅        |                |
-| Qubino Flush Pilot Wire (DIN)           | ZMNHUD            |     |             | ✅        |                |
+| Appareil                              | Modèle          | Intégration      |
+| :------------------------------------ | :-------------- | :--------------- |
+| Legrand sortie de câble fil pilote    | 064882          | ZHA, Zigbee2MQTT |
+| NodOn module chauffage fil pilote     | SIN-4-FP-21     | ZHA, Zigbee2MQTT |
+| NodOn module chauffage fil pilote     | SIN-4-FP-20     | Zigbee2MQTT      |
+| NodOn actionneur chauffage électrique | FPS-4-1-00      | Zigbee2MQTT      |
+| NodOn module chauffage fil pilote     | SIN-2-FP-01     | HA_enoceanmqtt   |
+| Adeo Equation module fil pilote       | SIN-4-FP-21_EQU | ZHA, Zigbee2MQTT |
+| VAV module chauffage fil pilote       | VAV-256215-MOD1 | Zigbee2MQTT      |
+| Qubino Flush Pilot Wire               | ZMNHJA          | Z-Wave JS        |
+| Qubino Flush Pilot Wire               | ZMNHJD1         | Z-Wave JS        |
+| Qubino Flush Pilot Wire (DIN)         | ZMNHUD          | Z-Wave JS        |
 
 La sortie de câble Legrand doit d'abord être passée en mode fil pilote : réglez son « Device mode » sur fil pilote dans ZHA, ou `device_mode` sur `pilot_on` dans Zigbee2MQTT.
 
