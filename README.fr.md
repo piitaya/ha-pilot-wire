@@ -4,13 +4,14 @@
 
 [English version](README.md)
 
-Un thermostat Home Assistant pour les radiateurs fil pilote : Qubino, Legrand et NodOn (ZHA, Zigbee2MQTT).
+Un thermostat Home Assistant pour les radiateurs fil pilote : Qubino, Legrand et NodOn (Zigbee, Z-Wave, EnOcean).
 
 ## Introduction
 
 Certains modules fil pilote ne sont pas reconnus comme des thermostats dans Home Assistant :
 
 - Les modules Zigbee (Legrand, NodOn, Adeo, VAV) apparaissent comme une entité `select`, avec ZHA ou Zigbee2MQTT.
+- Les modules EnOcean (NodOn) apparaissent comme une entité `select`, avec HA_enoceanmqtt.
 - Les modules Qubino apparaissent comme une entité `light`, dont la luminosité choisit le mode (voir [Qubino et l'entité lumière](#qubino-et-lentité-lumière)).
 
 Cette intégration crée une entité `climate` à partir de l'entité `select` ou `light`, pour piloter facilement votre radiateur.
@@ -27,21 +28,22 @@ Le thermostat a 2 modes :
 
 ## Appareils compatibles
 
-| Appareil                                | Modèle            | ZHA | Zigbee2MQTT | Z-Wave JS |
-| :-------------------------------------- | :---------------- | :-- | :---------- | :-------- |
-| Legrand sortie de câble fil pilote      | 064882            | ✅  | ✅          |           |
-| NodOn module chauffage fil pilote       | SIN-4-FP-21       | ✅  | ✅          |           |
-| NodOn module chauffage fil pilote       | SIN-4-FP-20       |     | ✅          |           |
-| NodOn actionneur chauffage électrique   | FPS-4-1-00        |     | ✅          |           |
-| Adeo Equation module fil pilote         | SIN-4-FP-21_EQU   | ✅  | ✅          |           |
-| VAV module chauffage fil pilote         | VAV-256215-MOD1   |     | ✅          |           |
-| Qubino Flush Pilot Wire                 | ZMNHJA            |     |             | ✅        |
-| Qubino Flush Pilot Wire                 | ZMNHJD1           |     |             | ✅        |
-| Qubino Flush Pilot Wire (DIN)           | ZMNHUD            |     |             | ✅        |
+| Appareil                                | Modèle            | ZHA | Zigbee2MQTT | Z-Wave JS | HA_enoceanmqtt |
+| :-------------------------------------- | :---------------- | :-- | :---------- | :-------- | :------------- |
+| Legrand sortie de câble fil pilote      | 064882            | ✅  | ✅          |           |                |
+| NodOn module chauffage fil pilote       | SIN-4-FP-21       | ✅  | ✅          |           |                |
+| NodOn module chauffage fil pilote       | SIN-4-FP-20       |     | ✅          |           |                |
+| NodOn actionneur chauffage électrique   | FPS-4-1-00        |     | ✅          |           |                |
+| NodOn module chauffage fil pilote       | SIN-2-FP-01       |     |             |           | ✅             |
+| Adeo Equation module fil pilote         | SIN-4-FP-21_EQU   | ✅  | ✅          |           |                |
+| VAV module chauffage fil pilote         | VAV-256215-MOD1   |     | ✅          |           |                |
+| Qubino Flush Pilot Wire                 | ZMNHJA            |     |             | ✅        |                |
+| Qubino Flush Pilot Wire                 | ZMNHJD1           |     |             | ✅        |                |
+| Qubino Flush Pilot Wire (DIN)           | ZMNHUD            |     |             | ✅        |                |
 
 La sortie de câble Legrand doit d'abord être passée en mode fil pilote : réglez son « Device mode » sur fil pilote dans ZHA, ou `device_mode` sur `pilot_on` dans Zigbee2MQTT.
 
-Les modules fil pilote EnOcean (EEP D2-01-0C, ex. NodOn SIN-2-FP-01) fonctionnent via [HA_enoceanmqtt](https://github.com/mak-gitdev/HA_enoceanmqtt), qui expose leur mode comme une entité `select`.
+Les autres modules EnOcean avec l'EEP D2-01-0C devraient aussi fonctionner avec [HA_enoceanmqtt](https://github.com/mak-gitdev/HA_enoceanmqtt).
 
 Si votre module n'apparaît pas quand vous ajoutez un thermostat, ouvrez une issue avec les options de son entité `select`.
 

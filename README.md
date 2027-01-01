@@ -4,13 +4,14 @@
 
 [Version française](README.fr.md)
 
-Home Assistant thermostat for pilot wire (fil pilote) heaters: Qubino, Legrand and NodOn (ZHA, Zigbee2MQTT).
+Home Assistant thermostat for pilot wire (fil pilote) heaters: Qubino, Legrand and NodOn (Zigbee, Z-Wave, EnOcean).
 
 ## Introduction
 
 Some pilot wire modules are not recognized as a thermostat in Home Assistant:
 
 - Zigbee modules (Legrand, NodOn, Adeo, VAV) are exposed as a `select` entity, by ZHA or Zigbee2MQTT.
+- EnOcean modules (NodOn) are exposed as a `select` entity, by HA_enoceanmqtt.
 - The Qubino modules are exposed as a `light` entity, where the brightness selects the mode (see [Qubino and the light entity](#qubino-and-the-light-entity)).
 
 This integration creates a `climate` entity from the `select` or `light` entity for easy control of your pilot wire heater.
@@ -27,21 +28,22 @@ The climate has 2 modes:
 
 ## Compatible devices
 
-| Device                                | Model             | ZHA | Zigbee2MQTT | Z-Wave JS |
-| :------------------------------------ | :---------------- | :-- | :---------- | :-------- |
-| Legrand cable outlet with pilot wire  | 064882            | ✅  | ✅          |           |
-| NodOn pilot wire heating module       | SIN-4-FP-21       | ✅  | ✅          |           |
-| NodOn pilot wire heating module       | SIN-4-FP-20       |     | ✅          |           |
-| NodOn electrical heating actuator     | FPS-4-1-00        |     | ✅          |           |
-| Adeo Equation pilot wire module       | SIN-4-FP-21_EQU   | ✅  | ✅          |           |
-| VAV pilot wire heating module         | VAV-256215-MOD1   |     | ✅          |           |
-| Qubino Flush Pilot Wire               | ZMNHJA            |     |             | ✅        |
-| Qubino Flush Pilot Wire               | ZMNHJD1           |     |             | ✅        |
-| Qubino Flush Pilot Wire (DIN)         | ZMNHUD            |     |             | ✅        |
+| Device                                | Model             | ZHA | Zigbee2MQTT | Z-Wave JS | HA_enoceanmqtt |
+| :------------------------------------ | :---------------- | :-- | :---------- | :-------- | :------------- |
+| Legrand cable outlet with pilot wire  | 064882            | ✅  | ✅          |           |                |
+| NodOn pilot wire heating module       | SIN-4-FP-21       | ✅  | ✅          |           |                |
+| NodOn pilot wire heating module       | SIN-4-FP-20       |     | ✅          |           |                |
+| NodOn electrical heating actuator     | FPS-4-1-00        |     | ✅          |           |                |
+| NodOn pilot wire heating module       | SIN-2-FP-01       |     |             |           | ✅             |
+| Adeo Equation pilot wire module       | SIN-4-FP-21_EQU   | ✅  | ✅          |           |                |
+| VAV pilot wire heating module         | VAV-256215-MOD1   |     | ✅          |           |                |
+| Qubino Flush Pilot Wire               | ZMNHJA            |     |             | ✅        |                |
+| Qubino Flush Pilot Wire               | ZMNHJD1           |     |             | ✅        |                |
+| Qubino Flush Pilot Wire (DIN)         | ZMNHUD            |     |             | ✅        |                |
 
 The Legrand cable outlet must be switched to pilot wire mode first: set its "Device mode" to pilot wire in ZHA, or `device_mode` to `pilot_on` in Zigbee2MQTT.
 
-EnOcean pilot wire modules (EEP D2-01-0C, e.g. NodOn SIN-2-FP-01) work through [HA_enoceanmqtt](https://github.com/mak-gitdev/HA_enoceanmqtt), which exposes their mode as a `select` entity.
+Other EnOcean modules with the EEP D2-01-0C should also work through [HA_enoceanmqtt](https://github.com/mak-gitdev/HA_enoceanmqtt).
 
 If your module can't be picked when adding a thermostat, open an issue with the options of its `select` entity.
 
